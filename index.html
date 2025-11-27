@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de día de muertos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <div class="cardContainer"> <!--contiene la tarjeta-->
+
+
+    <div class="header">Feliz día de muertos</div>
+
+    <div id="calaverita" class="mensaje hidden">
+        Aquí yace un programador de renombre,<br>
+        Que debuggeaba código sin cesar su nombre,<br>
+        Con café en la mano y los ojos rojos,<br>
+        Pasaba las noches en bucles y enredos.<br><br>
+        
+        "Stack overflow" fue su triste final,<br>
+        Recursión infinita sin poder parar,<br>
+        Ahora en el cielo programa en paz,<br>
+        Con Python y Java en la eternidad.<br><br>
+        
+        ¡Que descanse en git commits eternos!<br>
+        El programador de ojos nocturnos. 🦴💀
+    </div>
+    
+    <div id="imagenMuertos" class="imgContainer hidden">
+        <img src="imgs/images.jpg" alt="Imagen de día de muertos">
+    </div>
+
+    <!-- Botón para mostrar/ocultar la calaverita; data-img contiene la ruta por defecto de la imagen -->
+    <button id="verCalaveritaBtn" data-img="imgs/images.jpg" aria-expanded="false">Ver calavera literaria</button>
+
+    <!-- Vincular el script que controla la visibilidad -->
+    <script src="sript.js"></script>
+
+</body>
+</html>

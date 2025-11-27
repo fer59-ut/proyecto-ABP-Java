@@ -1,0 +1,150 @@
+/*
+ * style.css - Base de estilos para la tarjeta "Día de Muertos"
+ * Comentarios breves en español para facilitar la lectura y modificación.
+ * Clases que se estilizan: .cardContainer, .header, .mensaje / #calaverita, .imgContainer, button
+ */
+
+/* -----------------------------
+   1) Variables globales (colores y tipografías)
+   ----------------------------- */
+:root{
+  /* Fondo y tarjeta */
+  --fondo: #0b0710;      /* oscuro profundo para el fondo */
+  --tarjeta: #141018;    /* fondo de la tarjeta */
+
+  /* Colores festivos (Día de Muertos) */
+  --rosa: #ff4f7a;       /* rosa vibrante */
+  --naranja: #ff9a3d;    /* naranja cempasúchil */
+  --morado: #7c3cff;     /* morado tradicional */
+  --amarillo: #ffd43b;   /* amarillo para contrastes */
+
+  /* Tipos de texto */
+  --texto: #fff8f2;      /* texto principal */
+  --muted: #ddcdb7;      /* texto secundario */
+}
+
+/* -----------------------------
+   2) Reset sencillo y estilos globales
+   ----------------------------- */
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--fondo), #120918);
+  color: var(--texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* -----------------------------
+   3) Contenedor principal '.cardContainer'
+   ----------------------------- */
+.cardContainer{
+  width: 100%;
+  max-width: 820px;
+  background: linear-gradient(180deg, var(--tarjeta), #1b121a);
+  border-radius: 12px;      /* esquinas redondeadas */
+  padding: 20px;            /* espacio interior */
+  box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+  border: 4px solid rgba(255,255,255,0.03);
+  position: relative;
+}
+
+/* Banda tipo 'papel picado' decorativa (opcional) */
+.cardContainer::before{
+  content: "";
+  position: absolute; left: 0; right: 0; top: -16px;
+  height: 38px;
+  background: repeating-linear-gradient(90deg, rgba(255,77,120,0.06) 0 22px, rgba(124,60,255,0.05) 22px 44px);
+  border-bottom-left-radius: 40% 12px;
+  border-bottom-right-radius: 40% 12px;
+}
+
+/* -----------------------------
+   4) Cabecera .header
+   ----------------------------- */
+.header{
+  text-align: center;
+  font-family: "Brush Script MT", "Lucida Handwriting", blackletter; /* opcional */
+  font-size: 1.9rem;
+  color: var(--rosa);
+  margin: 0 0 0.6rem 0;
+}
+
+/* -----------------------------
+   5) Mensaje/calaverita: .mensaje / #calaverita
+   ----------------------------- */
+.mensaje, #calaverita{
+  display: inline-block;          /* dejar en línea (se ve como una etiqueta) */
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+/* -----------------------------
+   6) Imagen: .imgContainer y img
+   ----------------------------- */
+.imgContainer{
+  display: flex;
+  justify-content: top;
+  align-items: right;
+  margin: 1rem 0;
+}
+.imgContainer img{
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 6px solid transparent;
+  border-image: linear-gradient(45deg, var(--rosa), var(--naranja), var(--morado)) 1;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.imgContainer img:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+
+/* -----------------------------
+   7) Botón principal
+   ----------------------------- */
+button{
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;           /* forma 'pill' */
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--rosa), var(--naranja));
+  color: #1a0206;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+button:hover{ transform: translateY(-3px);}
+button:active { transform: translateY(-1px) scale(.99); }
+
+/* -----------------------------
+   8) Utilidades simples: ocultar/mostrar (JS usa estas clases)
+   ----------------------------- */
+.hidden { display: none !important; }
+.visible { animation: fade-in .28s ease both; }
+
+@keyframes fade-in{
+  from{ opacity: 0; transform: translateY(6px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------
+   9) Responsividad mínima
+   ----------------------------- */
+@media (max-width: 600px){
+  .cardContainer{ padding: 14px; }
+  .header{ font-size: 1.4rem; }
+  .mensaje{ font-size: 0.95rem; }
+}
+
+/* Comentario final: Esta es una base clara y comentada. Si quieres, puedo:
+   - Agregar Google Fonts (fuente festiva para el título).
+   - Añadir animaciones adicionales.
+   - Convertir la imagen en modal en vez de inline.
+*/
